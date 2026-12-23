@@ -48,9 +48,6 @@ The app also supports **live event browsing** (e.g., earthquakes/cyclones/floods
 |---|---|
 | ![Response protocols](docs/screenshots/response-protocols-1.png) | ![Report](docs/screenshots/report-1.png) |
 
-| Generalization Lab | |
-|---|---|
-| ![Generalization lab](docs/screenshots/research.png) | *More views available in the app* |
 
 ---
 
