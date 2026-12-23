@@ -1,0 +1,30 @@
+# Python environments and generated caches
+ml/.venv/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Database files
+*.sqlite3
+*.db
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Training artifacts
+ml/outputs/*.pt
+ml/outputs/*.onnx
+ml/outputs/*.log
+ml/*.pid
+ml/*.log
+ml/tmp_*.png
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+# xBD training dataset
+ml/data/xbd/*.npz

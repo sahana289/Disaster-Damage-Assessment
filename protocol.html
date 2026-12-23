@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Damage Assessment Console &middot; Response protocols</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="protocol">
+<div class="earth" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202133_508c64b8-a31e-4290-bdfc-1187df70e0a6.png" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202422_3ffb4889-c520-432d-8458-038009eb40df.mp4"></video></div>
+<nav><div class="wrap">
+  <div class="brand"><i></i>Damage Assessment Console</div>
+  <div class="links">
+    <a href="app.html">Console</a>
+    <a href="zones.html">Zones</a>
+    <a href="priority.html">Rescue priority</a>
+    <a href="ops.html">Ops &amp; shelters</a>
+    <a href="protocol.html">Response protocols</a>
+    <a href="report.html">Report</a>
+    <a href="research.html">Generalization lab</a>
+  </div>
+  <div class="navuser">
+    <span class="avatar" id="avatar" title="Signed in as"></span>
+    <span class="uname" id="userName"></span>
+    <button class="iconbtn" id="themeBtn" aria-label="Switch colour theme">Light mode</button>
+    <button class="iconbtn ghostly" id="logoutBtn" aria-label="Sign out">Sign out</button>
+  </div>
+</div></nav>
+
+<div class="wrap">
+<header class="top reveal">
+  <h1>Response protocols</h1>
+  <p>Pick a severity level to see the recommended response for the current disaster type. The disaster type is an input, not something the model guesses.</p>
+</header>
+
+<section style="padding-top:8px">
+  <div class="panel proto reveal">
+    <div>
+      <label class="lab" id="plabel">Severity level</label>
+      <div class="chips" id="pChips" role="group" aria-labelledby="plabel"></div>
+      <div class="bigproto" id="bigproto"></div>
+    </div>
+    <ul class="plist" id="plist"></ul>
+  </div>
+</section>
+</div>
+
+<footer><div class="wrap">
+  <p>Change the disaster type on the <a href="app.html">console</a> and come back here to see how the recommended response updates.</p>
+</div></footer>
+<div id="toast" role="status"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

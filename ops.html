@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Damage Assessment Console &middot; Ops &amp; shelters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="ops">
+<div class="earth" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202133_508c64b8-a31e-4290-bdfc-1187df70e0a6.png" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202422_3ffb4889-c520-432d-8458-038009eb40df.mp4"></video></div>
+<nav><div class="wrap">
+  <div class="brand"><i></i>Damage Assessment Console</div>
+  <div class="links">
+    <a href="app.html">Console</a>
+    <a href="zones.html">Zones</a>
+    <a href="priority.html">Rescue priority</a>
+    <a href="ops.html">Ops &amp; shelters</a>
+    <a href="protocol.html">Response protocols</a>
+    <a href="report.html">Report</a>
+    <a href="research.html">Generalization lab</a>
+  </div>
+  <div class="navuser">
+    <span class="avatar" id="avatar" title="Signed in as"></span>
+    <span class="uname" id="userName"></span>
+    <button class="iconbtn" id="themeBtn" aria-label="Switch colour theme">Light mode</button>
+    <button class="iconbtn ghostly" id="logoutBtn" aria-label="Sign out">Sign out</button>
+  </div>
+</div></nav>
+
+<div class="wrap">
+<header class="top reveal">
+  <h1>Shelters &amp; resource dispatch</h1>
+  <p>Turn building damage, population estimates and road access into action: recommended shelter locations with surge capacity, evacuation corridors from the road network, and a greedy dispatch optimiser that assigns teams, boats and helicopters in rescue-priority order.</p>
+</header>
+
+<section style="padding-top:8px">
+  <div class="opsgrid">
+    <div>
+      <div class="panel reveal">
+        <h3 style="margin-bottom:10px">Recommended shelters</h3>
+        <p class="hint" style="margin-bottom:12px">Severe zones (level 3-4) are matched to the nearest safe, reachable zone (level 1-2, road access open/limited). Capacity includes 30% surge slack.</p>
+        <div id="shelters"></div>
+      </div>
+      <div class="panel reveal" style="margin-top:16px">
+        <h3 style="margin-bottom:10px">Dispatch each legal team</h3>
+        <div class="resctrl">
+          <label for="rTeams">Search &amp; rescue teams <output id="oTeams"></output></label><input type="range" id="rTeams" min="0" max="60" value="14">
+          <label for="rBoats">Boats (flood/wave zones) <output id="oBoats"></output></label><input type="range" id="rBoats" min="0" max="20" value="4">
+          <label for="rHelis">Helicopters (level 4) <output id="oHelis"></output></label><input type="range" id="rHelis" min="0" max="8" value="2">
+        </div>
+        <p class="mini" id="sumUnmet"></p>
+      </div>
+    </div>
+    <div class="panel reveal">
+      <h3 style="margin-bottom:6px">Allocation by priority rank</h3>
+      <p class="hint" style="margin-bottom:12px">Teams: 1 per ~30 residents &middot; boats: 1 per ~90 residents in water events &middot; helicopters: 1 per ~25 residents in level 4 zones. Allocation is greedy in rescue-priority order.</p>
+      <div class="tw"><table><thead><tr><th>Zone</th><th>Level</th><th>Population</th><th>Teams need</th><th>Teams got</th><th>Boats</th><th>Helis</th><th>Coverage</th></tr></thead><tbody id="allocBody"></tbody></table></div>
+      <p class="mini">Open the <a href="report.html" style="color:var(--acc)">report</a> to export this as text, CSV, GeoJSON or KML.</p>
+    </div>
+  </div>
+  <div class="panel reveal" style="margin-top:16px">
+    <h3 style="margin-bottom:6px">Evacuation route map</h3>
+    <p class="hint" id="routeInfo" style="margin-bottom:10px">Pick <b>Show route</b> on a shelter card to draw the A&rarr;B path over the OSM road network. Teal = clear, dashed amber = flooded or cut-off segments (a detour is chosen when one exists). A = affected zone, B = shelter.</p>
+    <canvas id="opsMap" width="920" height="460" style="width:100%;height:auto;border-radius:10px;display:block"></canvas>
+    <p class="mini" style="margin-top:8px"><button class="btn small" id="routeClear">Clear route</button></p>
+  </div>
+</section>
+</div>
+
+<footer><div class="wrap">
+  <p>Shelter suggestions and the dispatch plan are simple planning heuristics derived from the simulated population estimate, not real logistics. Tie them to your own facility inventory and live vehicle availability.</p>
+</div></footer>
+<div id="toast" role="status"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Damage Assessment Console &middot; Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="login" data-page="index">
+<canvas id="disBg" class="disbg" aria-hidden="true"></canvas>
+<div class="dis-cap" id="disCap" aria-hidden="true"><i></i><span>Flood</span><b id="disStat">0 damaged</b></div>
+<div class="orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<div class="login-grid">
+  <div class="lhero">
+    <span class="kicker"><i></i> Damage Assessment Console</span>
+    <h2>See what a disaster changed,<br>for <span class="typed" id="typed">rescue teams.</span><span class="caret"></span></h2>
+    <p>Load before and after satellite images, and the console grades damage, scores every zone and ranks rescue-team destinations.</p>
+    <ul class="lfeature">
+      <li><b>1</b>Find every building in the before image</li>
+      <li><b>2</b>Grade damage none &rarr; destroyed, per building</li>
+      <li><b>3</b>Score zones and rank rescue priority</li>
+      <li><b>4</b>Advise a response for each severity level</li>
+    </ul>
+    <div class="logo-crumb">Satellite damage assessment &middot; demo build</div>
+  </div>
+  <div class="lform">
+    <h3>Sign in</h3>
+    <p class="sub">Sign in with the account you created. New here? Create an account first.</p>
+    <div class="lerr" id="lerr">Enter your registered email/username and password.</div>
+    <form id="loginForm" novalidate>
+      <div class="lfield">
+        <label for="user">Email or username</label>
+        <div class="linp"><i style="background:url('data:image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;%23e6eef4&quot; stroke-width=&quot;2&quot;><path d=&quot;M3 5h18v14H3z&quot;/><path d=&quot;m3 6 9 7 9-7&quot;/></svg>')"></i>
+          <input type="text" id="user" placeholder="you@example.com or username" autocomplete="username" autofocus>
+        </div>
+      </div>
+      <div class="lfield">
+        <label for="pw">Password</label>
+        <div class="linp"><i style="background:url('data:image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;%23e6eef4&quot; stroke-width=&quot;2&quot;><rect x=&quot;4&quot; y=&quot;10&quot; width=&quot;16&quot; height=&quot;11&quot; rx=&quot;2&quot;/><path d=&quot;M8 10V7a4 4 0 0 1 8 0v3&quot;/></svg>')"></i>
+          <input type="password" id="pw" placeholder="Your account password" autocomplete="current-password">
+          <button type="button" class="pw-eye" id="pwEye">Show</button>
+        </div>
+      </div>
+      <button class="lbtn" id="lbtn" type="submit"><span>Sign in</span><span class="lspin"></span></button>
+    </form>
+    <div class="divider">new here?</div>
+    <a class="gbtn" href="signup.html" style="display:block;text-align:center;text-decoration:none;line-height:20px">Create an account</a>
+    <div class="trust">Accounts are checked by the server &middot; Passwords are hashed</div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Damage Assessment Console &middot; Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="app">
+<div class="earth" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202133_508c64b8-a31e-4290-bdfc-1187df70e0a6.png" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202422_3ffb4889-c520-432d-8458-038009eb40df.mp4"></video></div>
+<nav><div class="wrap">
+  <div class="brand"><i></i>Damage Assessment Console</div>
+  <div class="links">
+    <a href="app.html">Console</a>
+    <a href="zones.html">Zones</a>
+    <a href="priority.html">Rescue priority</a>
+    <a href="ops.html">Ops &amp; shelters</a>
+    <a href="protocol.html">Response protocols</a>
+    <a href="report.html">Report</a>
+    <a href="research.html">Generalization lab</a>
+  </div>
+  <div class="navuser">
+    <span class="avatar" id="avatar" title="Signed in as"></span>
+    <span class="uname" id="userName"></span>
+    <button class="iconbtn" id="themeBtn" aria-label="Switch colour theme">Light mode</button>
+    <button class="iconbtn ghostly" id="logoutBtn" aria-label="Sign out">Sign out</button>
+  </div>
+</div></nav>
+
+<div class="wrap">
+<header class="top reveal">
+  <h1>See what a disaster changed, zone by zone.</h1>
+  <p>Load a before and after satellite image, choose the disaster type, and the console finds buildings, grades the damage, scores each zone and ranks rescue-team destinations.</p>
+</header>
+
+<div class="workspace">
+  <aside class="panel reveal" aria-label="Inputs">
+    <div class="field">
+      <label id="dl">Disaster type</label>
+      <div class="chips" id="disChips" role="group" aria-labelledby="dl"></div>
+    </div>
+    <div class="field">
+      <label>Satellite images</label>
+      <div class="drops">
+        <label class="drop" id="dropPre" data-k="pre"><input type="file" accept="image/*" hidden><span class="empty"><b>Before</b>Drop or click to add</span><img alt="Pre-disaster preview"><span class="tag">Before</span></label>
+        <label class="drop" id="dropPost" data-k="post"><input type="file" accept="image/*" hidden><span class="empty"><b>After</b>Drop or click to add</span><img alt="Post-disaster preview"><span class="tag">After</span></label>
+      </div>
+      <p class="hint" style="margin-top:8px">A sample scene is loaded so you can explore right away. Use images of the same place, taken before and after the event.</p>
+    </div>
+    <div class="row" style="margin-bottom:12px">
+      <button class="btn ghost" id="newBtn">New sample scene</button>
+      <button class="btn ghost" id="resetBtn">Clear my images</button>
+    </div>
+    <div class="field" id="evWrap">
+      <label style="display:flex;align-items:center;gap:8px">Live events
+        <span class="evbadge" id="evBadge" style="display:none"></span>
+        <button class="iconbtn ghostly" id="evClear" style="display:none" aria-label="Clear live-event centre">Clear</button>
+      </label>
+      <p class="hint" style="margin:4px 0 8px">Point the console at a real ongoing disaster right now - earthquakes (USGS) plus cyclones, floods and wildfires (GDACS) - and rebuild the scene at that exact place.</p>
+      <button class="btn ghost" id="evOpen" style="margin-bottom:8px">Browse live events &rarr;</button>
+      <div id="evPanel" hidden class="evpanel">
+        <div class="evhead"><b>Events on the wire now</b><span class="src" id="evSrc"></span><button class="iconbtn" id="evClose" aria-label="Close event list">&times;</button></div>
+        <div class="chips" id="evChips" style="margin:8px 0"></div>
+        <div id="evList" class="evlist"></div>
+        <button class="btn ghost small" id="evRefresh">Refresh</button>
+      </div>
+    </div>
+    <button class="btn" id="runBtn">Run assessment</button>
+    <ol class="steps" id="steps"></ol>
+  </aside>
+
+  <main class="panel reveal" aria-label="Image viewer">
+    <div class="viewer-head">
+      <div class="tabs" role="tablist" id="tabs">
+        <button class="tab" role="tab" data-v="slider" aria-selected="true">Before / after</button>
+        <button class="tab" role="tab" data-v="buildings" aria-selected="false">Buildings found</button>
+        <button class="tab" role="tab" data-v="mask" aria-selected="false">Damage map</button>
+        <button class="tab" role="tab" data-v="gradcam" aria-selected="false">Why the model decided</button>
+      </div>
+      <div class="tools">
+        <div class="zwrap" role="group" aria-label="Zoom">
+          <button id="zoomOut" aria-label="Zoom out">-</button>
+          <button id="zoomReset" aria-label="Reset zoom">1:1</button>
+          <button id="zoomIn" aria-label="Zoom in">+</button>
+        </div>
+        <div class="seg" id="sensor" role="group" aria-label="Sensor"><button data-s="optical" aria-pressed="true">Optical</button><button data-s="sar" aria-pressed="false">SAR</button></div>
+        <div class="timeline" id="dayWrap" role="group" aria-label="Timeline"><button data-d="0">Day 0</button><button data-d="1" aria-pressed="true">Day 1</button><button data-d="2">Day 3</button><button data-d="3">Day 7</button></div>
+        <button class="toggle-btn" id="roadBtn" aria-pressed="false">Show roads/access</button>
+        <label><input type="checkbox" id="zoneToggle" checked> Show zones</label>
+      </div>
+    </div>
+    <div class="stage"><canvas id="cv" width="960" height="600" aria-label="Satellite scene viewer"></canvas><div id="tip" role="tooltip"></div><div id="selCard"></div><div class="scen" id="scen"></div></div>
+    <div class="legend" id="legend"></div>
+    <p class="note" id="viewNote"></p>
+    <p class="evtblk note" id="envLine"></p>
+    <div class="row" style="margin-top:10px"><button class="speaker" id="scenBtn">What-if sweep (12 scenarios)</button><button class="speaker" id="shareBtn">Copy assessment link</button></div>
+  </main>
+</div>
+
+<section class="rescue-panel reveal" id="rescueTracker" aria-labelledby="rescueTitle">
+  <div class="rescue-head">
+    <div>
+      <span class="rescue-kicker"><i></i> Rescue navigation</span>
+      <h2 id="rescueTitle">Rescue team GPS</h2>
+      <p>Set the team position, choose an affected zone, and see the distance between the two locations.</p>
+    </div>
+    <span class="rescue-privacy">Location stays in this browser</span>
+  </div>
+  <div class="rescue-grid">
+    <div class="rescue-card">
+      <div class="rescue-step"><span>1</span><div><b>Rescue team location</b><small>Use the device GPS or choose a point on the map.</small></div></div>
+      <div class="rescue-actions row">
+        <button class="btn" id="gpsBtn" type="button">Start GPS tracker</button>
+        <button class="btn ghost" id="mapPickBtn" type="button" aria-pressed="false">Pick on map</button>
+      </div>
+      <dl class="rescue-status">
+        <dt>Tracker</dt><dd id="gpsStatus">GPS is off</dd>
+        <dt>Rescue point</dt><dd id="gpsCoords">Not set</dd>
+        <dt>Accuracy</dt><dd id="gpsAccuracy">Not available</dd>
+      </dl>
+      <div class="rescue-point-actions row">
+        <button class="speaker" id="revertLocationBtn" type="button" disabled>Revert point</button>
+        <button class="speaker" id="clearLocationBtn" type="button" disabled>Clear point</button>
+      </div>
+    </div>
+    <div class="rescue-card">
+      <div class="rescue-step"><span>2</span><div><b>Affected zone</b><small>Choose the destination rescue team needs to reach.</small></div></div>
+      <label class="rescue-label" for="rescueZone">Destination zone</label>
+      <select id="rescueZone" class="rescue-select">
+        <option value="">Choose an affected zone…</option>
+      </select>
+      <p class="rescue-zone-meta" id="rescueZoneMeta">No destination zone selected.</p>
+      <p class="rescue-destination" id="destinationPoint">Destination point: Not set</p>
+      <div class="rescue-point-actions row">
+        <button class="speaker" id="revertZoneBtn" type="button" disabled>Revert destination</button>
+        <button class="speaker" id="clearZoneBtn" type="button" disabled>Clear destination</button>
+      </div>
+    </div>
+    <div class="rescue-card rescue-distance-card" aria-live="polite">
+      <div class="rescue-step"><span>3</span><div><b>Distance to destination</b><small>GPS position to the centre of the selected zone.</small></div></div>
+      <span class="rescue-distance-label">Straight-line distance</span>
+      <strong id="rescueDistance">—</strong>
+      <span class="rescue-eta" id="rescueEta">Set a team location and destination zone.</span>
+      <small class="rescue-caution">Confirm road access on the ground. This is not a turn-by-turn route.</small>
+    </div>
+  </div>
+</section>
+
+<div class="kpis" id="kpis"></div>
+
+<section class="reveal reelsecc" id="reelSecC" aria-label="Disaster reel">
+  <div class="wrap">
+    <div class="sh"><div><h2>Disaster reel</h2><p>A simulated fly-over of how buildings are damaged in each disaster - flood, earthquake, hurricane, wildfire and tsunami. This is illustrative animation, not real footage.</p></div></div>
+    <div class="rplayer">
+      <canvas id="reelSec" aria-label="Disaster animations"></canvas>
+      <div class="reel-cap" id="reelSecCap"><i></i><span>Flood</span><b id="reelSecStat">0 damaged</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <div class="sh"><div><h2>Next steps</h2><p>The console scores every zone and ranks them for rescue. Open the dedicated pages to inspect the severity map, adjust rescue-priority weights, read the response protocols, or copy the report out.</p></div>
+      <div class="row"><a class="btn ghost" href="zones.html">Inspect zones</a><a class="btn ghost" href="priority.html">Set priorities</a></div></div>
+    <div class="pipe">
+      <div><b>1. Find buildings</b><span>A U-Net looks at the before image and outlines every building.</span></div>
+      <div><b>2. Grade damage</b><span>Before and after crops of each building are compared: none, minor, major or destroyed.</span></div>
+      <div><b>3. Score zones</b><span>Building grades roll up into a level 1 to 4 for each zone.</span></div>
+      <div><b>4. Rank and advise</b><span>Priority scoring orders the zones and the protocol table suggests the response.</span></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer><div class="wrap">
+  <p>This page runs in demo mode. Detections, damage grades and the accuracy table are simulated in your browser. To use your real model, send the two images and the disaster type to your backend (for example a <b>POST /api/analyze</b> endpoint) and pass the returned building masks and classes into this page's zone logic.</p>
+</div></footer>
+<div id="toast" role="status"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

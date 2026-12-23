@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Damage Assessment Console &middot; Rescue priority</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="priority">
+<div class="earth" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202133_508c64b8-a31e-4290-bdfc-1187df70e0a6.png" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202422_3ffb4889-c520-432d-8458-038009eb40df.mp4"></video></div>
+<nav><div class="wrap">
+  <div class="brand"><i></i>Damage Assessment Console</div>
+  <div class="links">
+    <a href="app.html">Console</a>
+    <a href="zones.html">Zones</a>
+    <a href="priority.html">Rescue priority</a>
+    <a href="ops.html">Ops &amp; shelters</a>
+    <a href="protocol.html">Response protocols</a>
+    <a href="report.html">Report</a>
+    <a href="research.html">Generalization lab</a>
+  </div>
+  <div class="navuser">
+    <span class="avatar" id="avatar" title="Signed in as"></span>
+    <span class="uname" id="userName"></span>
+    <button class="iconbtn" id="themeBtn" aria-label="Switch colour theme">Light mode</button>
+    <button class="iconbtn ghostly" id="logoutBtn" aria-label="Sign out">Sign out</button>
+  </div>
+</div></nav>
+
+<div class="wrap">
+<header class="top reveal">
+  <h1>Rescue priority</h1>
+  <p>Satellite images cannot show people inside buildings, so ranking uses proxies: how bad the damage is, an overlay population estimate, and whether teams can get in. Adjust the weights and the ranking updates live.</p>
+</header>
+
+<section style="padding-top:8px">
+  <div class="panel reveal">
+    <div class="calc">
+      <div><label for="wRes">Residential weight <output id="oRes"></output></label><input type="range" id="wRes" min="0.2" max="2" step="0.05" value="1"></div>
+      <div><label for="wCom">Commercial weight <output id="oCom"></output></label><input type="range" id="wCom" min="0.2" max="2" step="0.05" value="0.6"></div>
+      <div><label for="wCut">Cut-off road multiplier <output id="oCut"></output></label><input type="range" id="wCut" min="0.2" max="1.5" step="0.05" value="0.7"></div>
+    </div>
+    <div class="formula"><b>Priority score</b> = severity weight (1, 2, 4, 8) &times; building-type weight &times; access multiplier (open 1.0, limited halfway, cut-off as set above), scaled to 0&ndash;100.</div>
+    <div class="filters">
+      <input type="search" id="q" placeholder="Search zones, e.g. Z7, severe, residential, cut-off" aria-label="Search zones">
+      <select id="fLvl" aria-label="Filter by level"><option value="0">All levels</option><option value="4">Level 4</option><option value="3">Level 3</option><option value="2">Level 2</option><option value="1">Level 1</option></select>
+      <select id="fType" aria-label="Filter by building type"><option value="">All building types</option><option>Residential</option><option>Mixed</option><option>Commercial</option></select>
+    </div>
+    <div class="tw"><table id="ptable"><thead><tr><th>Rank</th><th>Zone</th><th>Level</th><th>Damaged</th><th>Population</th><th>Est. loss</th><th>Confidence</th><th>Access</th><th>Priority</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+</div>
+
+<footer><div class="wrap">
+  <p>Weights are stored for your session. Return to the <a href="app.html">console</a> to run another scene, or open the <a href="report.html">report</a> to export the current ordering.</p>
+</div></footer>
+<div id="toast" role="status"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

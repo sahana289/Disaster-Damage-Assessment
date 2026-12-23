@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Damage Assessment Console &middot; Zones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="zones">
+<div class="earth" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202133_508c64b8-a31e-4290-bdfc-1187df70e0a6.png" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202422_3ffb4889-c520-432d-8458-038009eb40df.mp4"></video></div>
+<nav><div class="wrap">
+  <div class="brand"><i></i>Damage Assessment Console</div>
+  <div class="links">
+    <a href="app.html">Console</a>
+    <a href="zones.html">Zones</a>
+    <a href="priority.html">Rescue priority</a>
+    <a href="ops.html">Ops &amp; shelters</a>
+    <a href="protocol.html">Response protocols</a>
+    <a href="report.html">Report</a>
+    <a href="research.html">Generalization lab</a>
+  </div>
+  <div class="navuser">
+    <span class="avatar" id="avatar" title="Signed in as"></span>
+    <span class="uname" id="userName"></span>
+    <button class="iconbtn" id="themeBtn" aria-label="Switch colour theme">Light mode</button>
+    <button class="iconbtn ghostly" id="logoutBtn" aria-label="Sign out">Sign out</button>
+  </div>
+</div></nav>
+
+<div class="wrap">
+<header class="top reveal">
+  <h1>Zone severity</h1>
+  <p>The scene is split into zones. Each zone gets a level from 1 (minor) to 4 (catastrophic) based on how many of its buildings are damaged and how badly. Select a zone to inspect it.</p>
+</header>
+
+<section style="padding-top:8px">
+  <div class="split">
+    <div>
+      <div class="zgrid reveal" id="zgrid"></div>
+      <div class="panel detail reveal" id="detail"></div>
+    </div>
+    <div class="panel reveal"><h3 style="margin-bottom:14px">Building damage</h3><div class="donutbox" id="donut"></div>
+      <h3 style="margin:22px 0 10px">Zones by level</h3><div id="lvlbars"></div></div>
+  </div>
+</section>
+</div>
+
+<footer><div class="wrap">
+  <p>Zone levels roll up from per-building damage grades. Back to the <a href="app.html">console</a> to change the disaster type or load different images.</p>
+</div></footer>
+<div id="toast" role="status"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

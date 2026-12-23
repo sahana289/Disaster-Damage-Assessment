@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Damage Assessment Console &middot; Generalization lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="research">
+<div class="earth" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202133_508c64b8-a31e-4290-bdfc-1187df70e0a6.png" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202422_3ffb4889-c520-432d-8458-038009eb40df.mp4"></video></div>
+<nav><div class="wrap">
+  <div class="brand"><i></i>Damage Assessment Console</div>
+  <div class="links">
+    <a href="app.html">Console</a>
+    <a href="zones.html">Zones</a>
+    <a href="priority.html">Rescue priority</a>
+    <a href="ops.html">Ops &amp; shelters</a>
+    <a href="protocol.html">Response protocols</a>
+    <a href="report.html">Report</a>
+    <a href="research.html">Generalization lab</a>
+  </div>
+  <div class="navuser">
+    <span class="avatar" id="avatar" title="Signed in as"></span>
+    <span class="uname" id="userName"></span>
+    <button class="iconbtn" id="themeBtn" aria-label="Switch colour theme">Light mode</button>
+    <button class="iconbtn ghostly" id="logoutBtn" aria-label="Sign out">Sign out</button>
+  </div>
+</div></nav>
+
+<div class="wrap">
+<header class="top reveal">
+  <h1>Generalization lab</h1>
+  <p>Train on one disaster type, test on another, and see how much accuracy is lost. This is the evaluation design for the paper, using whole events held out of training.</p>
+</header>
+
+<section style="padding-top:8px">
+  <div class="panel reveal">
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
+      <span class="lab" style="margin:0">Model variant</span>
+      <div class="seg" id="mvSel" role="group" aria-label="Model variant"><button data-m="1">In-domain baseline</button><button data-m="2">+5% training data</button><button data-m="3">Edge quantised</button></div>
+    </div>
+    <div class="tw"><table class="matrix" id="matrix"></table></div>
+    <p class="note" id="mnote"></p>
+    <p class="note">Rows are the training disaster, columns are the test disaster. Values shown are placeholders so you can see the layout; replace them with your own held-out F1 scores.</p>
+  </div>
+
+  <h3 style="margin:28px 0 10px">How the pipeline works</h3>
+  <div class="pipe">
+    <div><b>1. Find buildings</b><span>A U-Net looks at the before image and outlines every building.</span></div>
+    <div><b>2. Grade damage</b><span>Before and after crops of each building are compared: none, minor, major or destroyed.</span></div>
+    <div><b>3. Score zones</b><span>Building grades roll up into a level 1 to 4 for each zone.</span></div>
+    <div><b>4. Rank and advise</b><span>Priority scoring orders the zones and the protocol table suggests the response.</span></div>
+  </div>
+</section>
+</div>
+
+<footer><div class="wrap">
+  <p>This page runs in demo mode. Detections, damage grades and the accuracy table are simulated in your browser. Variant factors illustrate how retraining or quantisation would shift the held-out numbers.</p>
+</div></footer>
+<div id="toast" role="status"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
