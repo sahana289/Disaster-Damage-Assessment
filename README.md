@@ -28,17 +28,25 @@ The app also supports **live event browsing** (e.g., earthquakes/cyclones/floods
 |---|---|
 | ![Sign in page](docs/screenshots/index.png) | ![Signup page](docs/screenshots/signup.png) |
 
-| Assessment Console | Zone Severity |
+| Assessment Console (Overview) | Assessment Console (Analysis View) |
 |---|---|
-| ![Assessment console](docs/screenshots/app.png) | ![Zone severity](docs/screenshots/zones.png) |
+| ![Assessment console overview](docs/screenshots/assessment-console-1.png) | ![Assessment console analysis view](docs/screenshots/assessment-console-2.png) |
 
-| Rescue Priority | Ops & Shelters |
+| Zone Severity (Overview) | Zone Severity (Details) |
 |---|---|
-| ![Rescue priority](docs/screenshots/priority.png) | ![Ops and shelters](docs/screenshots/ops.png) |
+| ![Zone severity overview](docs/screenshots/zone-severity-1.png) | ![Zone severity details](docs/screenshots/zone-severity-2.png) |
+
+| Rescue Priority (Overview) | Rescue Priority (Table View) |
+|---|---|
+| ![Rescue priority overview](docs/screenshots/priority.png) | ![Rescue priority table](docs/screenshots/rescue-priority-1.png) |
+
+| Ops & Shelters (Overview) | Ops & Shelters (Map/Details) |
+|---|---|
+| ![Ops and shelters overview](docs/screenshots/ops-shelters-1.png) | ![Ops and shelters details](docs/screenshots/ops-shelters-2.png) |
 
 | Response Protocols | Report |
 |---|---|
-| ![Response protocols](docs/screenshots/protocol.png) | ![Report](docs/screenshots/report.png) |
+| ![Response protocols](docs/screenshots/response-protocols-1.png) | ![Report](docs/screenshots/report-1.png) |
 
 | Generalization Lab | |
 |---|---|
